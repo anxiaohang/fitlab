@@ -1,0 +1,331 @@
+export interface FoodItem {
+  id: string;
+  name: string;
+  category: string;
+  calories: number;
+  unit: string;
+  amount: number;
+  protein: number;
+  fat: number;
+  carbs: number;
+  fiber?: number;
+  icon?: string;
+  tags?: string[];
+}
+
+export const foodCategories = [
+  { key: 'staple', name: '主食', icon: '🍚', color: '#F59E0B' },
+  { key: 'breakfast', name: '早餐', icon: '🥞', color: '#F97316' },
+  { key: 'meat', name: '肉蛋', icon: '🥩', color: '#EF4444' },
+  { key: 'seafood', name: '海鲜水产', icon: '🐟', color: '#3B82F6' },
+  { key: 'vegetable', name: '蔬菜菌菇', icon: '🥬', color: '#10B981' },
+  { key: 'fruit', name: '水果坚果', icon: '🍎', color: '#F97316' },
+  { key: 'dairy', name: '奶制品', icon: '🥛', color: '#8B5CF6' },
+  { key: 'soy', name: '豆制品', icon: '🫘', color: '#EC4899' },
+  { key: 'soup', name: '汤羹粥', icon: '🍲', color: '#06B6D4' },
+  { key: 'snack', name: '零食甜点', icon: '🍪', color: '#6366F1' },
+  { key: 'drink', name: '饮品', icon: '🧃', color: '#14B8A6' },
+  { key: 'dish', name: '中式菜肴', icon: '🥘', color: '#D946EF' },
+  { key: 'cold', name: '凉菜沙拉', icon: '🥗', color: '#84CC16' },
+  { key: 'fastfood', name: '快餐外卖', icon: '🍔', color: '#F43F5E' },
+  { key: 'seasoning', name: '调料酱料', icon: '🧂', color: '#64748B' },
+  { key: 'other', name: '其他', icon: '📦', color: '#94A3B8' },
+];
+
+export const foodDatabase: FoodItem[] = [
+  // ==================== 主食类 ====================
+  { id: 'rice', name: '白米饭', category: 'staple', calories: 116, unit: '碗', amount: 150, protein: 2.6, fat: 0.3, carbs: 25.9, fiber: 0.3, tags: ['主食'] },
+  { id: 'brown-rice', name: '糙米饭', category: 'staple', calories: 111, unit: '碗', amount: 150, protein: 2.3, fat: 0.8, carbs: 23.5, fiber: 1.8, tags: ['主食', '减脂'] },
+  { id: 'purple-rice', name: '紫米饭', category: 'staple', calories: 116, unit: '碗', amount: 150, protein: 2.7, fat: 0.4, carbs: 25.3, fiber: 1.7, tags: ['主食', '粗粮'] },
+  { id: 'millet-porridge', name: '小米粥', category: 'staple', calories: 46, unit: '碗', amount: 300, protein: 1.4, fat: 0.7, carbs: 8.4, fiber: 0.3, tags: ['主食', '养胃'] },
+  { id: 'congee', name: '白粥', category: 'staple', calories: 46, unit: '碗', amount: 300, protein: 1.1, fat: 0.2, carbs: 9.7, tags: ['主食', '清淡'] },
+  { id: 'noodle', name: '面条(煮)', category: 'staple', calories: 138, unit: '碗', amount: 250, protein: 4.5, fat: 0.7, carbs: 28.5, tags: ['主食'] },
+  { id: 'rice-noodle', name: '米粉', category: 'staple', calories: 150, unit: '碗', amount: 250, protein: 2.0, fat: 0.3, carbs: 34.0, tags: ['主食', '南方'] },
+  { id: 'udon', name: '乌冬面', category: 'staple', calories: 140, unit: '碗', amount: 250, protein: 4.0, fat: 0.5, carbs: 30.0, tags: ['主食'] },
+  { id: 'soba', name: '荞麦面', category: 'staple', calories: 120, unit: '碗', amount: 200, protein: 5.0, fat: 0.8, carbs: 24.0, fiber: 2.0, tags: ['主食', '减脂'] },
+  { id: 'pasta', name: '意面(煮)', category: 'staple', calories: 158, unit: '份', amount: 200, protein: 5.8, fat: 0.9, carbs: 30.9, tags: ['主食', '西餐'] },
+  { id: 'steamed-bun', name: '馒头', category: 'staple', calories: 223, unit: '个', amount: 100, protein: 7.0, fat: 1.1, carbs: 44.2, tags: ['主食'] },
+  { id: 'whole-wheat-bun', name: '全麦馒头', category: 'staple', calories: 210, unit: '个', amount: 100, protein: 8.0, fat: 1.5, carbs: 42.0, fiber: 3.0, tags: ['主食', '减脂'] },
+  { id: 'bread', name: '全麦面包', category: 'staple', calories: 246, unit: '片', amount: 100, protein: 10.0, fat: 3.4, carbs: 43.1, fiber: 6.0, tags: ['主食', '减脂'] },
+  { id: 'white-bread', name: '白面包', category: 'staple', calories: 266, unit: '片', amount: 100, protein: 8.0, fat: 3.5, carbs: 49.0, tags: ['主食'] },
+  { id: 'oats', name: '燕麦片', category: 'staple', calories: 377, unit: '碗', amount: 50, protein: 13.5, fat: 6.7, carbs: 66.3, fiber: 5.3, tags: ['主食', '减脂', '早餐'] },
+  { id: 'corn', name: '玉米', category: 'staple', calories: 112, unit: '根', amount: 200, protein: 4.0, fat: 1.2, carbs: 22.8, fiber: 2.9, tags: ['主食', '粗粮'] },
+  { id: 'sweet-potato', name: '红薯', category: 'staple', calories: 86, unit: '个', amount: 200, protein: 1.6, fat: 0.1, carbs: 20.1, fiber: 3.0, tags: ['主食', '粗粮', '减脂'] },
+  { id: 'purple-potato', name: '紫薯', category: 'staple', calories: 82, unit: '个', amount: 200, protein: 2.0, fat: 0.2, carbs: 18.0, fiber: 3.5, tags: ['主食', '粗粮'] },
+  { id: 'potato', name: '土豆', category: 'staple', calories: 76, unit: '个', amount: 150, protein: 2.0, fat: 0.2, carbs: 17.2, fiber: 1.1, tags: ['主食'] },
+  { id: 'taro', name: '芋头', category: 'staple', calories: 79, unit: '个', amount: 150, protein: 2.0, fat: 0.2, carbs: 18.0, fiber: 1.5, tags: ['主食', '粗粮'] },
+  { id: 'yam', name: '山药', category: 'staple', calories: 56, unit: '份', amount: 150, protein: 1.9, fat: 0.2, carbs: 12.4, fiber: 1.9, tags: ['主食', '养胃'] },
+  { id: 'pumpkin', name: '南瓜', category: 'staple', calories: 23, unit: '块', amount: 150, protein: 0.7, fat: 0.1, carbs: 5.3, fiber: 0.8, tags: ['主食', '减脂'] },
+  { id: 'chinese-pancake', name: '煎饼', category: 'staple', calories: 240, unit: '个', amount: 120, protein: 6.0, fat: 5.0, carbs: 42.0, tags: ['主食'] },
+  { id: 'shaobing', name: '烧饼', category: 'staple', calories: 298, unit: '个', amount: 100, protein: 8.0, fat: 8.5, carbs: 47.0, tags: ['主食'] },
+  { id: 'flower-roll', name: '花卷', category: 'staple', calories: 214, unit: '个', amount: 100, protein: 6.5, fat: 3.0, carbs: 40.0, tags: ['主食'] },
+
+  // ==================== 早餐类 ====================
+  { id: 'baozi-pork', name: '肉包子', category: 'breakfast', calories: 220, unit: '个', amount: 100, protein: 8.0, fat: 8.0, carbs: 28.0, tags: ['早餐'] },
+  { id: 'baozi-veg', name: '菜包子', category: 'breakfast', calories: 165, unit: '个', amount: 100, protein: 4.0, fat: 3.0, carbs: 30.0, tags: ['早餐', '素食'] },
+  { id: 'xiaolongbao', name: '小笼包', category: 'breakfast', calories: 270, unit: '笼', amount: 150, protein: 10.0, fat: 10.0, carbs: 34.0, tags: ['早餐'] },
+  { id: 'wonton', name: '馄饨', category: 'breakfast', calories: 190, unit: '碗', amount: 250, protein: 8.0, fat: 6.0, carbs: 26.0, tags: ['早餐'] },
+  { id: 'jianbing', name: '煎饼果子', category: 'breakfast', calories: 345, unit: '个', amount: 200, protein: 10.0, fat: 12.0, carbs: 48.0, tags: ['早餐'] },
+  { id: 'youtiao', name: '油条', category: 'breakfast', calories: 252, unit: '根', amount: 70, protein: 5.0, fat: 13.0, carbs: 29.0, tags: ['早餐', '油炸'] },
+  { id: 'soy-milk-sweet', name: '甜豆浆', category: 'breakfast', calories: 48, unit: '杯', amount: 300, protein: 3.0, fat: 1.6, carbs: 5.0, tags: ['早餐'] },
+  { id: 'soy-milk-unsweet', name: '无糖豆浆', category: 'breakfast', calories: 31, unit: '杯', amount: 300, protein: 3.0, fat: 1.6, carbs: 1.2, tags: ['早餐', '减脂'] },
+  { id: 'tea-egg', name: '茶叶蛋', category: 'breakfast', calories: 75, unit: '个', amount: 55, protein: 6.5, fat: 5.0, carbs: 0.8, tags: ['早餐', '高蛋白'] },
+  { id: 'chive-pancake', name: '韭菜盒子', category: 'breakfast', calories: 220, unit: '个', amount: 100, protein: 5.0, fat: 10.0, carbs: 28.0, tags: ['早餐'] },
+  { id: 'egg-cake', name: '鸡蛋饼', category: 'breakfast', calories: 200, unit: '个', amount: 120, protein: 8.0, fat: 8.0, carbs: 24.0, tags: ['早餐'] },
+  { id: 'tofu-pudding', name: '豆腐脑', category: 'breakfast', calories: 48, unit: '碗', amount: 300, protein: 3.5, fat: 2.0, carbs: 4.0, tags: ['早餐', '素食'] },
+  { id: 'rice-ball', name: '粢饭团', category: 'breakfast', calories: 350, unit: '个', amount: 180, protein: 8.0, fat: 10.0, carbs: 56.0, tags: ['早餐'] },
+
+  // ==================== 肉类 ====================
+  { id: 'chicken-breast', name: '鸡胸肉', category: 'meat', calories: 133, unit: '块', amount: 150, protein: 31.0, fat: 1.5, carbs: 0, tags: ['肉', '高蛋白', '减脂', '增肌'] },
+  { id: 'chicken-leg', name: '鸡腿肉', category: 'meat', calories: 181, unit: '个', amount: 150, protein: 24.0, fat: 9.0, carbs: 0, tags: ['肉'] },
+  { id: 'chicken-wing', name: '鸡翅', category: 'meat', calories: 194, unit: '只', amount: 80, protein: 16.0, fat: 13.0, carbs: 2.0, tags: ['肉'] },
+  { id: 'beef-lean', name: '牛肉(瘦)', category: 'meat', calories: 125, unit: '份', amount: 150, protein: 30.0, fat: 3.5, carbs: 0.2, tags: ['肉', '高蛋白', '增肌'] },
+  { id: 'beef-rib', name: '牛腩', category: 'meat', calories: 205, unit: '份', amount: 150, protein: 22.0, fat: 13.0, carbs: 0, tags: ['肉'] },
+  { id: 'beef-steak', name: '牛排(菲力)', category: 'meat', calories: 160, unit: '块', amount: 150, protein: 28.0, fat: 5.0, carbs: 0.5, tags: ['肉', '高蛋白', '增肌'] },
+  { id: 'pork-lean', name: '猪里脊', category: 'meat', calories: 155, unit: '份', amount: 150, protein: 30.0, fat: 5.3, carbs: 0, tags: ['肉'] },
+  { id: 'pork-belly', name: '五花肉', category: 'meat', calories: 395, unit: '份', amount: 100, protein: 13.2, fat: 37.0, carbs: 0, tags: ['肉', '高脂'] },
+  { id: 'pork-rib', name: '猪排骨', category: 'meat', calories: 264, unit: '份', amount: 150, protein: 18.0, fat: 20.0, carbs: 0, tags: ['肉'] },
+  { id: 'pork-liver', name: '猪肝', category: 'meat', calories: 129, unit: '份', amount: 100, protein: 19.3, fat: 4.5, carbs: 5.0, tags: ['肉', '补铁'] },
+  { id: 'lamb', name: '羊肉', category: 'meat', calories: 203, unit: '份', amount: 150, protein: 20.0, fat: 13.0, carbs: 0, tags: ['肉'] },
+  { id: 'lamb-skewer', name: '羊肉串', category: 'meat', calories: 180, unit: '串', amount: 80, protein: 14.0, fat: 13.0, carbs: 1.0, tags: ['肉', '烧烤'] },
+  { id: 'duck', name: '鸭肉', category: 'meat', calories: 240, unit: '份', amount: 150, protein: 23.0, fat: 15.0, carbs: 0.1, tags: ['肉'] },
+  { id: 'roast-duck', name: '烤鸭', category: 'meat', calories: 310, unit: '份', amount: 150, protein: 18.0, fat: 25.0, carbs: 3.0, tags: ['肉', '高脂'] },
+  { id: 'sausage', name: '火腿肠', category: 'meat', calories: 212, unit: '根', amount: 50, protein: 7.0, fat: 17.0, carbs: 8.0, tags: ['肉', '加工'] },
+  { id: 'bacon', name: '培根', category: 'meat', calories: 180, unit: '片', amount: 30, protein: 6.0, fat: 16.0, carbs: 0.5, tags: ['肉', '加工'] },
+
+  // ==================== 蛋类 ====================
+  { id: 'egg', name: '鸡蛋(煮)', category: 'meat', calories: 72, unit: '个', amount: 50, protein: 6.5, fat: 5.0, carbs: 0.5, tags: ['蛋', '早餐'] },
+  { id: 'egg-fried', name: '煎鸡蛋', category: 'meat', calories: 120, unit: '个', amount: 55, protein: 6.5, fat: 10.0, carbs: 0.5, tags: ['蛋'] },
+  { id: 'egg-scrambled', name: '炒鸡蛋', category: 'meat', calories: 140, unit: '份', amount: 100, protein: 8.0, fat: 11.0, carbs: 2.0, tags: ['蛋'] },
+  { id: 'egg-white', name: '蛋白', category: 'meat', calories: 17, unit: '个', amount: 33, protein: 3.6, fat: 0, carbs: 0.2, tags: ['蛋', '高蛋白', '减脂'] },
+  { id: 'quail-egg', name: '鹌鹑蛋', category: 'meat', calories: 80, unit: '份', amount: 50, protein: 6.0, fat: 5.5, carbs: 0.5, tags: ['蛋'] },
+
+  // ==================== 海鲜水产 ====================
+  { id: 'salmon', name: '三文鱼', category: 'seafood', calories: 139, unit: '块', amount: 100, protein: 22.0, fat: 6.0, carbs: 0, tags: ['海鲜', 'Omega-3'] },
+  { id: 'shrimp', name: '虾仁', category: 'seafood', calories: 93, unit: '份', amount: 100, protein: 20.0, fat: 0.8, carbs: 0.2, tags: ['海鲜', '高蛋白', '减脂'] },
+  { id: 'basa', name: '巴沙鱼', category: 'seafood', calories: 82, unit: '块', amount: 150, protein: 16.0, fat: 1.8, carbs: 0, tags: ['海鲜', '减脂'] },
+  { id: 'tilapia', name: '罗非鱼', category: 'seafood', calories: 98, unit: '条', amount: 200, protein: 20.0, fat: 2.0, carbs: 0, tags: ['海鲜'] },
+  { id: 'tuna-can', name: '金枪鱼(水浸)', category: 'seafood', calories: 116, unit: '罐', amount: 100, protein: 26.0, fat: 0.8, carbs: 0, tags: ['海鲜', '高蛋白'] },
+  { id: 'bass', name: '鲈鱼', category: 'seafood', calories: 105, unit: '条', amount: 200, protein: 18.6, fat: 3.4, carbs: 0, tags: ['海鲜', '清蒸'] },
+  { id: 'cod', name: '鳕鱼', category: 'seafood', calories: 88, unit: '块', amount: 150, protein: 20.0, fat: 0.5, carbs: 0, tags: ['海鲜', '减脂'] },
+  { id: 'pomfret', name: '鲳鱼', category: 'seafood', calories: 142, unit: '条', amount: 200, protein: 16.0, fat: 7.0, carbs: 0.5, tags: ['海鲜'] },
+  { id: 'ribbonfish', name: '带鱼', category: 'seafood', calories: 180, unit: '段', amount: 150, protein: 17.0, fat: 12.0, carbs: 0, tags: ['海鲜'] },
+  { id: 'crab', name: '河蟹', category: 'seafood', calories: 95, unit: '只', amount: 200, protein: 18.0, fat: 2.0, carbs: 0.8, tags: ['海鲜'] },
+  { id: 'squid', name: '鱿鱼', category: 'seafood', calories: 92, unit: '份', amount: 100, protein: 17.0, fat: 1.6, carbs: 2.0, tags: ['海鲜'] },
+  { id: 'octopus', name: '章鱼', category: 'seafood', calories: 82, unit: '份', amount: 100, protein: 15.0, fat: 1.0, carbs: 2.2, tags: ['海鲜'] },
+  { id: 'clam', name: '蛤蜊', category: 'seafood', calories: 45, unit: '份', amount: 150, protein: 7.0, fat: 0.8, carbs: 2.0, tags: ['海鲜', '低热量'] },
+  { id: 'oyster', name: '牡蛎', category: 'seafood', calories: 68, unit: '只', amount: 100, protein: 7.0, fat: 2.5, carbs: 4.0, tags: ['海鲜', '补锌'] },
+  { id: 'seaweed', name: '海带', category: 'seafood', calories: 13, unit: '份', amount: 100, protein: 1.2, fat: 0.1, carbs: 2.0, fiber: 0.5, tags: ['海鲜', '低热量'] },
+
+  // ==================== 蔬菜菌菇 ====================
+  { id: 'broccoli', name: '西兰花', category: 'vegetable', calories: 36, unit: '份', amount: 150, protein: 3.5, fat: 0.4, carbs: 4.5, fiber: 3.0, tags: ['蔬菜', '减脂', '高纤维'] },
+  { id: 'spinach', name: '菠菜', category: 'vegetable', calories: 28, unit: '份', amount: 150, protein: 2.6, fat: 0.4, carbs: 3.6, fiber: 1.7, tags: ['蔬菜', '减脂'] },
+  { id: 'tomato', name: '番茄', category: 'vegetable', calories: 15, unit: '个', amount: 100, protein: 0.9, fat: 0.2, carbs: 3.3, fiber: 0.5, tags: ['蔬菜'] },
+  { id: 'cucumber', name: '黄瓜', category: 'vegetable', calories: 16, unit: '根', amount: 100, protein: 0.7, fat: 0.1, carbs: 2.9, fiber: 0.5, tags: ['蔬菜', '减脂'] },
+  { id: 'carrot', name: '胡萝卜', category: 'vegetable', calories: 37, unit: '根', amount: 100, protein: 1.0, fat: 0.2, carbs: 8.8, fiber: 1.1, tags: ['蔬菜'] },
+  { id: 'lettuce', name: '生菜', category: 'vegetable', calories: 15, unit: '份', amount: 100, protein: 1.3, fat: 0.3, carbs: 1.6, fiber: 0.9, tags: ['蔬菜', '沙拉'] },
+  { id: 'cabbage', name: '卷心菜', category: 'vegetable', calories: 22, unit: '份', amount: 100, protein: 1.5, fat: 0.1, carbs: 4.6, fiber: 1.0, tags: ['蔬菜'] },
+  { id: 'napa-cabbage', name: '大白菜', category: 'vegetable', calories: 13, unit: '份', amount: 100, protein: 1.3, fat: 0.1, carbs: 2.2, fiber: 0.8, tags: ['蔬菜', '低热量'] },
+  { id: 'bok-choy', name: '小白菜', category: 'vegetable', calories: 15, unit: '份', amount: 100, protein: 1.5, fat: 0.2, carbs: 2.1, fiber: 0.9, tags: ['蔬菜'] },
+  { id: 'celery', name: '芹菜', category: 'vegetable', calories: 12, unit: '根', amount: 100, protein: 0.8, fat: 0.1, carbs: 2.5, fiber: 1.0, tags: ['蔬菜', '低热量'] },
+  { id: 'bell-pepper', name: '甜椒', category: 'vegetable', calories: 18, unit: '个', amount: 100, protein: 1.0, fat: 0.1, carbs: 4.0, fiber: 1.0, tags: ['蔬菜', '维C'] },
+  { id: 'eggplant', name: '茄子', category: 'vegetable', calories: 23, unit: '个', amount: 150, protein: 1.1, fat: 0.2, carbs: 4.9, fiber: 1.3, tags: ['蔬菜'] },
+  { id: 'bitter-melon', name: '苦瓜', category: 'vegetable', calories: 19, unit: '根', amount: 150, protein: 1.0, fat: 0.1, carbs: 3.5, fiber: 1.5, tags: ['蔬菜', '降糖'] },
+  { id: 'winter-melon', name: '冬瓜', category: 'vegetable', calories: 11, unit: '块', amount: 200, protein: 0.4, fat: 0.1, carbs: 2.6, fiber: 0.9, tags: ['蔬菜', '低热量'] },
+  { id: 'loofah', name: '丝瓜', category: 'vegetable', calories: 20, unit: '根', amount: 150, protein: 1.0, fat: 0.2, carbs: 3.6, fiber: 1.0, tags: ['蔬菜'] },
+  { id: 'okra', name: '秋葵', category: 'vegetable', calories: 31, unit: '份', amount: 100, protein: 2.0, fat: 0.1, carbs: 5.0, fiber: 3.5, tags: ['蔬菜', '高纤维'] },
+  { id: 'cauliflower', name: '花菜', category: 'vegetable', calories: 24, unit: '份', amount: 150, protein: 2.1, fat: 0.2, carbs: 3.6, fiber: 2.0, tags: ['蔬菜'] },
+  { id: 'asparagus', name: '芦笋', category: 'vegetable', calories: 20, unit: '份', amount: 100, protein: 2.2, fat: 0.1, carbs: 3.5, fiber: 2.0, tags: ['蔬菜', '减脂'] },
+  { id: 'bean-sprout', name: '豆芽', category: 'vegetable', calories: 18, unit: '份', amount: 100, protein: 2.1, fat: 0.1, carbs: 2.6, fiber: 0.8, tags: ['蔬菜', '低热量'] },
+  { id: 'lotus-root', name: '莲藕', category: 'vegetable', calories: 70, unit: '段', amount: 100, protein: 1.9, fat: 0.2, carbs: 16.4, fiber: 1.2, tags: ['蔬菜'] },
+  { id: 'bamboo-shoot', name: '竹笋', category: 'vegetable', calories: 23, unit: '份', amount: 100, protein: 2.6, fat: 0.2, carbs: 3.5, fiber: 2.5, tags: ['蔬菜'] },
+  { id: 'king-oyster', name: '杏鲍菇', category: 'vegetable', calories: 31, unit: '个', amount: 100, protein: 2.0, fat: 0.2, carbs: 5.0, fiber: 2.5, tags: ['菌菇'] },
+  { id: 'enoki', name: '金针菇', category: 'vegetable', calories: 32, unit: '把', amount: 100, protein: 2.4, fat: 0.4, carbs: 3.8, fiber: 2.7, tags: ['菌菇'] },
+  { id: 'shiitake', name: '香菇', category: 'vegetable', calories: 26, unit: '份', amount: 100, protein: 2.2, fat: 0.3, carbs: 3.3, fiber: 3.0, tags: ['菌菇'] },
+  { id: 'wood-ear', name: '木耳', category: 'vegetable', calories: 21, unit: '份', amount: 100, protein: 1.5, fat: 0.2, carbs: 3.5, fiber: 2.6, tags: ['菌菇'] },
+
+  // ==================== 水果坚果 ====================
+  { id: 'apple', name: '苹果', category: 'fruit', calories: 53, unit: '个', amount: 200, protein: 0.4, fat: 0.2, carbs: 13.5, fiber: 2.4, tags: ['水果'] },
+  { id: 'banana', name: '香蕉', category: 'fruit', calories: 93, unit: '根', amount: 120, protein: 1.4, fat: 0.2, carbs: 22.0, fiber: 1.2, tags: ['水果', '运动前'] },
+  { id: 'orange', name: '橙子', category: 'fruit', calories: 48, unit: '个', amount: 150, protein: 0.8, fat: 0.2, carbs: 11.1, fiber: 1.8, tags: ['水果', '维C'] },
+  { id: 'tangerine', name: '橘子', category: 'fruit', calories: 44, unit: '个', amount: 100, protein: 0.8, fat: 0.2, carbs: 10.0, fiber: 1.5, tags: ['水果', '维C'] },
+  { id: 'grapefruit', name: '柚子', category: 'fruit', calories: 42, unit: '瓣', amount: 200, protein: 0.8, fat: 0.2, carbs: 9.5, fiber: 0.5, tags: ['水果', '维C'] },
+  { id: 'watermelon', name: '西瓜', category: 'fruit', calories: 32, unit: '片', amount: 300, protein: 0.6, fat: 0.1, carbs: 7.5, fiber: 0.3, tags: ['水果'] },
+  { id: 'grape', name: '葡萄', category: 'fruit', calories: 69, unit: '串', amount: 150, protein: 0.7, fat: 0.2, carbs: 17.0, fiber: 0.5, tags: ['水果'] },
+  { id: 'kiwi', name: '猕猴桃', category: 'fruit', calories: 61, unit: '个', amount: 100, protein: 1.1, fat: 0.5, carbs: 14.7, fiber: 2.6, tags: ['水果', '维C'] },
+  { id: 'strawberry', name: '草莓', category: 'fruit', calories: 32, unit: '颗', amount: 100, protein: 0.8, fat: 0.2, carbs: 7.0, fiber: 2.0, tags: ['水果', '低热量'] },
+  { id: 'blueberry', name: '蓝莓', category: 'fruit', calories: 57, unit: '盒', amount: 100, protein: 0.7, fat: 0.3, carbs: 14.5, fiber: 2.4, tags: ['水果', '抗氧化'] },
+  { id: 'mango', name: '芒果', category: 'fruit', calories: 60, unit: '个', amount: 200, protein: 0.8, fat: 0.4, carbs: 14.0, fiber: 1.5, tags: ['水果'] },
+  { id: 'pineapple', name: '菠萝', category: 'fruit', calories: 44, unit: '片', amount: 150, protein: 0.5, fat: 0.1, carbs: 10.8, fiber: 1.3, tags: ['水果'] },
+  { id: 'cherry', name: '樱桃', category: 'fruit', calories: 63, unit: '把', amount: 100, protein: 1.1, fat: 0.2, carbs: 16.0, fiber: 2.0, tags: ['水果'] },
+  { id: 'pear', name: '梨', category: 'fruit', calories: 51, unit: '个', amount: 200, protein: 0.4, fat: 0.1, carbs: 13.0, fiber: 3.0, tags: ['水果'] },
+  { id: 'peach', name: '桃子', category: 'fruit', calories: 42, unit: '个', amount: 150, protein: 0.9, fat: 0.1, carbs: 9.5, fiber: 1.5, tags: ['水果'] },
+  { id: 'dragon-fruit', name: '火龙果', category: 'fruit', calories: 55, unit: '个', amount: 300, protein: 1.1, fat: 0.2, carbs: 13.0, fiber: 1.8, tags: ['水果'] },
+  { id: 'avocado', name: '牛油果', category: 'fruit', calories: 160, unit: '个', amount: 100, protein: 2.0, fat: 15.0, carbs: 8.5, fiber: 6.7, tags: ['水果', '健康脂肪'] },
+  { id: 'lemon', name: '柠檬', category: 'fruit', calories: 37, unit: '个', amount: 80, protein: 0.7, fat: 0.2, carbs: 5.0, fiber: 1.0, tags: ['水果', '维C'] },
+  // Nuts
+  { id: 'almond', name: '杏仁', category: 'fruit', calories: 164, unit: '把', amount: 30, protein: 6.0, fat: 14.4, carbs: 5.5, fiber: 3.0, tags: ['坚果', '健康脂肪'] },
+  { id: 'walnut', name: '核桃', category: 'fruit', calories: 196, unit: '把', amount: 30, protein: 4.5, fat: 19.5, carbs: 3.2, fiber: 2.0, tags: ['坚果'] },
+  { id: 'cashew', name: '腰果', category: 'fruit', calories: 170, unit: '把', amount: 30, protein: 5.5, fat: 14.0, carbs: 8.0, fiber: 1.0, tags: ['坚果'] },
+  { id: 'pistachio', name: '开心果', category: 'fruit', calories: 160, unit: '把', amount: 30, protein: 6.0, fat: 13.0, carbs: 7.0, fiber: 3.0, tags: ['坚果'] },
+  { id: 'peanuts', name: '花生', category: 'fruit', calories: 170, unit: '把', amount: 30, protein: 7.5, fat: 14.5, carbs: 5.0, fiber: 2.5, tags: ['坚果'] },
+
+  // ==================== 奶制品 ====================
+  { id: 'milk-whole', name: '全脂牛奶', category: 'dairy', calories: 65, unit: '杯', amount: 250, protein: 3.0, fat: 3.2, carbs: 4.8, tags: ['奶'] },
+  { id: 'milk-skim', name: '脱脂牛奶', category: 'dairy', calories: 34, unit: '杯', amount: 250, protein: 3.0, fat: 0.1, carbs: 5.0, tags: ['奶', '减脂'] },
+  { id: 'milk-lowfat', name: '低脂牛奶', category: 'dairy', calories: 43, unit: '杯', amount: 250, protein: 3.0, fat: 1.5, carbs: 5.0, tags: ['奶'] },
+  { id: 'yogurt-plain', name: '原味酸奶', category: 'dairy', calories: 72, unit: '杯', amount: 200, protein: 2.5, fat: 2.7, carbs: 9.3, tags: ['奶', '益生菌'] },
+  { id: 'greek-yogurt', name: '希腊酸奶', category: 'dairy', calories: 97, unit: '杯', amount: 150, protein: 9.0, fat: 5.0, carbs: 4.0, tags: ['奶', '高蛋白', '减脂'] },
+  { id: 'cheese-slice', name: '芝士片', category: 'dairy', calories: 326, unit: '片', amount: 20, protein: 5.0, fat: 6.6, carbs: 0.7, tags: ['奶'] },
+  { id: 'mozzarella', name: '马苏里拉芝士', category: 'dairy', calories: 280, unit: '份', amount: 50, protein: 18.0, fat: 22.0, carbs: 2.0, tags: ['奶'] },
+  { id: 'yogurt-drink', name: '乳酸菌饮料', category: 'dairy', calories: 65, unit: '瓶', amount: 250, protein: 1.5, fat: 1.0, carbs: 13.0, tags: ['奶', '含糖'] },
+  { id: 'butter', name: '黄油', category: 'dairy', calories: 120, unit: '块', amount: 15, protein: 0.1, fat: 13.0, carbs: 0, tags: ['奶', '高脂'] },
+
+  // ==================== 豆制品 ====================
+  { id: 'tofu-soft', name: '嫩豆腐', category: 'soy', calories: 48, unit: '块', amount: 200, protein: 5.0, fat: 2.5, carbs: 2.0, tags: ['豆制品', '素食'] },
+  { id: 'tofu-firm', name: '老豆腐', category: 'soy', calories: 106, unit: '块', amount: 200, protein: 10.0, fat: 5.3, carbs: 4.6, tags: ['豆制品'] },
+  { id: 'tofu-silk', name: '内酯豆腐', category: 'soy', calories: 41, unit: '盒', amount: 300, protein: 4.0, fat: 2.0, carbs: 1.8, tags: ['豆制品'] },
+  { id: 'dried-tofu', name: '豆腐干', category: 'soy', calories: 140, unit: '块', amount: 100, protein: 16.0, fat: 6.5, carbs: 5.0, tags: ['豆制品', '高蛋白'] },
+  { id: 'tofu-skin', name: '腐竹(干)', category: 'soy', calories: 459, unit: '根', amount: 50, protein: 22.3, fat: 20.0, carbs: 45.0, tags: ['豆制品', '高蛋白'] },
+  { id: 'fuzhu', name: '豆皮', category: 'soy', calories: 400, unit: '张', amount: 50, protein: 22.0, fat: 19.0, carbs: 36.0, tags: ['豆制品'] },
+  { id: 'soy-milk', name: '豆浆', category: 'soy', calories: 31, unit: '杯', amount: 300, protein: 3.0, fat: 1.6, carbs: 1.2, tags: ['豆制品', '早餐'] },
+  { id: 'edamame', name: '毛豆', category: 'soy', calories: 131, unit: '份', amount: 100, protein: 13.1, fat: 5.0, carbs: 10.5, fiber: 4.0, tags: ['豆制品', '高蛋白'] },
+  { id: 'stinky-tofu', name: '臭豆腐', category: 'soy', calories: 190, unit: '份', amount: 100, protein: 13.0, fat: 12.0, carbs: 7.0, tags: ['豆制品'] },
+
+  // ==================== 汤羹粥 ====================
+  { id: 'egg-drop-soup', name: '蛋花汤', category: 'soup', calories: 45, unit: '碗', amount: 300, protein: 3.0, fat: 2.0, carbs: 3.0, tags: ['汤'] },
+  { id: 'tomato-egg-soup', name: '番茄蛋汤', category: 'soup', calories: 40, unit: '碗', amount: 300, protein: 2.0, fat: 1.5, carbs: 4.0, tags: ['汤'] },
+  { id: 'hot-sour-soup', name: '酸辣汤', category: 'soup', calories: 55, unit: '碗', amount: 300, protein: 3.0, fat: 2.0, carbs: 6.0, tags: ['汤'] },
+  { id: 'seaweed-egg-soup', name: '紫菜蛋花汤', category: 'soup', calories: 30, unit: '碗', amount: 300, protein: 2.0, fat: 1.0, carbs: 3.0, tags: ['汤', '低热量'] },
+  { id: 'pork-rib-soup', name: '排骨汤', category: 'soup', calories: 90, unit: '碗', amount: 300, protein: 6.0, fat: 6.0, carbs: 2.0, tags: ['汤'] },
+  { id: 'chicken-soup', name: '鸡汤', category: 'soup', calories: 70, unit: '碗', amount: 300, protein: 8.0, fat: 4.0, carbs: 1.0, tags: ['汤', '滋补'] },
+  { id: 'miso-soup', name: '味噌汤', category: 'soup', calories: 35, unit: '碗', amount: 250, protein: 2.5, fat: 1.0, carbs: 3.5, tags: ['汤', '日式'] },
+  { id: 'pumpkin-soup', name: '南瓜粥', category: 'soup', calories: 65, unit: '碗', amount: 300, protein: 1.0, fat: 0.3, carbs: 14.0, tags: ['粥'] },
+  { id: 'preserved-egg-porridge', name: '皮蛋瘦肉粥', category: 'soup', calories: 130, unit: '碗', amount: 350, protein: 6.0, fat: 4.0, carbs: 18.0, tags: ['粥'] },
+
+  // ==================== 零食甜点 ====================
+  { id: 'potato-chips', name: '薯片', category: 'snack', calories: 268, unit: '袋', amount: 50, protein: 2.5, fat: 17.5, carbs: 26.5, tags: ['零食', '高热量'] },
+  { id: 'cookie', name: '曲奇饼干', category: 'snack', calories: 250, unit: '片', amount: 50, protein: 3.0, fat: 13.0, carbs: 32.0, tags: ['零食'] },
+  { id: 'cracker', name: '苏打饼干', category: 'snack', calories: 220, unit: '包', amount: 50, protein: 4.0, fat: 7.0, carbs: 36.0, tags: ['零食'] },
+  { id: 'dark-chocolate', name: '黑巧克力(70%)', category: 'snack', calories: 155, unit: '小块', amount: 30, protein: 2.1, fat: 11.6, carbs: 16.4, tags: ['零食'] },
+  { id: 'milk-chocolate', name: '牛奶巧克力', category: 'snack', calories: 165, unit: '小块', amount: 30, protein: 2.0, fat: 9.0, carbs: 18.0, tags: ['零食'] },
+  { id: 'protein-bar', name: '蛋白棒', category: 'snack', calories: 200, unit: '根', amount: 60, protein: 20.0, fat: 6.0, carbs: 20.0, tags: ['零食', '健身'] },
+  { id: 'ice-cream', name: '冰淇淋', category: 'snack', calories: 210, unit: '球', amount: 100, protein: 3.0, fat: 12.0, carbs: 24.0, tags: ['零食'] },
+  { id: 'cake-cream', name: '奶油蛋糕', category: 'snack', calories: 380, unit: '块', amount: 100, protein: 5.0, fat: 20.0, carbs: 45.0, tags: ['零食', '高热量'] },
+  { id: 'mooncake', name: '月饼', category: 'snack', calories: 430, unit: '个', amount: 100, protein: 6.0, fat: 22.0, carbs: 52.0, tags: ['零食', '高热量'] },
+  { id: 'zongzi', name: '粽子', category: 'snack', calories: 180, unit: '个', amount: 120, protein: 4.0, fat: 3.0, carbs: 34.0, tags: ['零食'] },
+  { id: 'tangyuan', name: '汤圆', category: 'snack', calories: 200, unit: '碗', amount: 120, protein: 3.0, fat: 5.0, carbs: 36.0, tags: ['零食'] },
+  { id: 'rice-cake', name: '年糕', category: 'snack', calories: 156, unit: '份', amount: 100, protein: 3.3, fat: 0.6, carbs: 34.7, tags: ['零食'] },
+
+  // ==================== 饮品 ====================
+  { id: 'cola', name: '可口可乐', category: 'drink', calories: 140, unit: '罐', amount: 330, protein: 0, fat: 0, carbs: 35.0, tags: ['饮料', '高糖'] },
+  { id: 'sprite', name: '雪碧', category: 'drink', calories: 140, unit: '罐', amount: 330, protein: 0, fat: 0, carbs: 35.0, tags: ['饮料', '高糖'] },
+  { id: 'coke-zero', name: '零度可乐', category: 'drink', calories: 0, unit: '罐', amount: 330, protein: 0, fat: 0, carbs: 0, tags: ['饮料', '零热量'] },
+  { id: 'orange-juice', name: '橙汁', category: 'drink', calories: 120, unit: '杯', amount: 300, protein: 1.0, fat: 0.2, carbs: 28.0, tags: ['饮料'] },
+  { id: 'apple-juice', name: '苹果汁', category: 'drink', calories: 110, unit: '杯', amount: 300, protein: 0.3, fat: 0.2, carbs: 27.0, tags: ['饮料'] },
+  { id: 'coconut-water', name: '椰子水', category: 'drink', calories: 18, unit: '杯', amount: 300, protein: 0.2, fat: 0.2, carbs: 3.7, tags: ['饮料', '运动后'] },
+  { id: 'sports-drink', name: '运动饮料', category: 'drink', calories: 80, unit: '瓶', amount: 500, protein: 0, fat: 0, carbs: 20.0, tags: ['饮料', '运动'] },
+  { id: 'coffee-black', name: '黑咖啡', category: 'drink', calories: 5, unit: '杯', amount: 250, protein: 0.3, fat: 0, carbs: 0, tags: ['饮料', '减脂'] },
+  { id: 'latte', name: '拿铁', category: 'drink', calories: 150, unit: '杯', amount: 350, protein: 8.0, fat: 6.0, carbs: 14.0, tags: ['饮料'] },
+  { id: 'cappuccino', name: '卡布奇诺', category: 'drink', calories: 90, unit: '杯', amount: 300, protein: 5.0, fat: 4.0, carbs: 8.0, tags: ['饮料'] },
+  { id: 'americano', name: '美式咖啡', category: 'drink', calories: 8, unit: '杯', amount: 350, protein: 0.3, fat: 0, carbs: 1.0, tags: ['饮料', '减脂'] },
+  { id: 'mocha', name: '摩卡', category: 'drink', calories: 240, unit: '杯', amount: 350, protein: 6.0, fat: 10.0, carbs: 30.0, tags: ['饮料'] },
+  { id: 'green-tea', name: '绿茶', category: 'drink', calories: 2, unit: '杯', amount: 250, protein: 0, fat: 0, carbs: 0, tags: ['饮料', '抗氧化'] },
+  { id: 'black-tea', name: '红茶', category: 'drink', calories: 2, unit: '杯', amount: 250, protein: 0, fat: 0, carbs: 0.3, tags: ['饮料'] },
+  { id: 'bubble-tea', name: '珍珠奶茶', category: 'drink', calories: 335, unit: '杯', amount: 500, protein: 4.0, fat: 8.0, carbs: 58.0, tags: ['饮料', '高糖', '高热量'] },
+  { id: 'fruit-tea', name: '水果茶', category: 'drink', calories: 150, unit: '杯', amount: 500, protein: 0.3, fat: 0.1, carbs: 38.0, tags: ['饮料'] },
+  { id: 'beer', name: '啤酒', category: 'drink', calories: 150, unit: '瓶', amount: 500, protein: 1.5, fat: 0, carbs: 13.0, tags: ['饮料', '酒'] },
+  { id: 'red-wine', name: '红酒', category: 'drink', calories: 85, unit: '杯', amount: 150, protein: 0.1, fat: 0, carbs: 3.0, tags: ['饮料', '酒'] },
+  { id: 'baijiu', name: '白酒', category: 'drink', calories: 235, unit: '杯', amount: 50, protein: 0, fat: 0, carbs: 0, tags: ['饮料', '酒', '高热量'] },
+
+  // ==================== 中式菜肴 ====================
+  { id: 'kungpao-chicken', name: '宫保鸡丁', category: 'dish', calories: 290, unit: '份', amount: 250, protein: 20.0, fat: 18.0, carbs: 12.0, tags: ['中餐', '川菜'] },
+  { id: 'mapo-tofu', name: '麻婆豆腐', category: 'dish', calories: 190, unit: '份', amount: 250, protein: 10.0, fat: 14.0, carbs: 8.0, tags: ['中餐', '川菜'] },
+  { id: 'twice-cooked-pork', name: '回锅肉', category: 'dish', calories: 390, unit: '份', amount: 250, protein: 18.0, fat: 30.0, carbs: 10.0, tags: ['中餐', '川菜'] },
+  { id: 'boiled-fish', name: '水煮鱼', category: 'dish', calories: 260, unit: '份', amount: 300, protein: 25.0, fat: 16.0, carbs: 5.0, tags: ['中餐', '川菜'] },
+  { id: 'yu-xiang-shredded-pork', name: '鱼香肉丝', category: 'dish', calories: 240, unit: '份', amount: 250, protein: 15.0, fat: 14.0, carbs: 14.0, tags: ['中餐', '川菜'] },
+  { id: 'tomato-egg', name: '番茄炒蛋', category: 'dish', calories: 170, unit: '份', amount: 250, protein: 8.0, fat: 10.0, carbs: 10.0, tags: ['中餐', '家常'] },
+  { id: 'braised-pork', name: '红烧肉', category: 'dish', calories: 480, unit: '份', amount: 200, protein: 12.0, fat: 42.0, carbs: 10.0, tags: ['中餐', '高热量'] },
+  { id: 'braised-pork-ribs', name: '红烧排骨', category: 'dish', calories: 380, unit: '份', amount: 250, protein: 22.0, fat: 28.0, carbs: 8.0, tags: ['中餐'] },
+  { id: 'braised-beef', name: '红烧牛肉', category: 'dish', calories: 260, unit: '份', amount: 250, protein: 25.0, fat: 15.0, carbs: 6.0, tags: ['中餐'] },
+  { id: 'steamed-fish', name: '清蒸鱼', category: 'dish', calories: 140, unit: '条', amount: 300, protein: 27.0, fat: 3.5, carbs: 1.0, tags: ['中餐', '减脂', '高蛋白'] },
+  { id: 'sweet-sour-pork', name: '糖醋里脊', category: 'dish', calories: 350, unit: '份', amount: 200, protein: 15.0, fat: 18.0, carbs: 30.0, tags: ['中餐'] },
+  { id: 'stir-fry-green', name: '清炒时蔬', category: 'dish', calories: 65, unit: '份', amount: 250, protein: 2.5, fat: 4.0, carbs: 5.0, tags: ['中餐', '减脂'] },
+  { id: 'garlic-bok-choy', name: '蒜蓉青菜', category: 'dish', calories: 55, unit: '份', amount: 200, protein: 2.0, fat: 3.5, carbs: 4.0, tags: ['中餐', '减脂'] },
+  { id: 'di-san-xian', name: '地三鲜', category: 'dish', calories: 260, unit: '份', amount: 280, protein: 3.0, fat: 20.0, carbs: 18.0, tags: ['中餐'] },
+  { id: 'dry-fried-beans', name: '干煸四季豆', category: 'dish', calories: 220, unit: '份', amount: 200, protein: 4.0, fat: 17.0, carbs: 13.0, tags: ['中餐'] },
+  { id: 'vinegar-cabbage', name: '醋溜白菜', category: 'dish', calories: 65, unit: '份', amount: 250, protein: 1.5, fat: 4.0, carbs: 6.0, tags: ['中餐', '低热量'] },
+  { id: 'scrambled-egg-tomato', name: '西红柿炒鸡蛋', category: 'dish', calories: 170, unit: '份', amount: 250, protein: 8.0, fat: 10.0, carbs: 10.0, tags: ['中餐', '家常'] },
+  { id: 'pepper-steak', name: '青椒牛柳', category: 'dish', calories: 190, unit: '份', amount: 250, protein: 22.0, fat: 8.0, carbs: 7.0, tags: ['中餐', '高蛋白'] },
+  { id: 'mushroom-chicken', name: '香菇滑鸡', category: 'dish', calories: 190, unit: '份', amount: 250, protein: 22.0, fat: 8.0, carbs: 8.0, tags: ['中餐'] },
+  { id: 'dumplings', name: '水饺(猪肉)', category: 'dish', calories: 240, unit: '份', amount: 200, protein: 12.0, fat: 10.0, carbs: 24.0, tags: ['中餐'] },
+  { id: 'boiled-dumplings', name: '水饺(素馅)', category: 'dish', calories: 180, unit: '份', amount: 200, protein: 6.0, fat: 5.0, carbs: 28.0, tags: ['中餐', '素食'] },
+  { id: 'fried-dumplings', name: '煎饺', category: 'dish', calories: 280, unit: '份', amount: 200, protein: 12.0, fat: 14.0, carbs: 26.0, tags: ['中餐'] },
+  { id: 'hotpot-beef', name: '火锅(肥牛)', category: 'dish', calories: 310, unit: '份', amount: 200, protein: 18.0, fat: 25.0, carbs: 5.0, tags: ['中餐', '火锅'] },
+  { id: 'hotpot-veg', name: '火锅(蔬菜拼盘)', category: 'dish', calories: 60, unit: '份', amount: 200, protein: 2.0, fat: 2.0, carbs: 8.0, tags: ['中餐', '火锅', '低热量'] },
+  { id: 'fried-rice', name: '蛋炒饭', category: 'dish', calories: 310, unit: '份', amount: 250, protein: 8.0, fat: 12.0, carbs: 40.0, tags: ['中餐'] },
+  { id: 'yangzhou-fried-rice', name: '扬州炒饭', category: 'dish', calories: 350, unit: '份', amount: 280, protein: 12.0, fat: 14.0, carbs: 42.0, tags: ['中餐'] },
+  { id: 'fried-noodle', name: '炒面', category: 'dish', calories: 340, unit: '份', amount: 280, protein: 10.0, fat: 14.0, carbs: 42.0, tags: ['中餐'] },
+  { id: 'chow-mein', name: '炒河粉', category: 'dish', calories: 330, unit: '份', amount: 280, protein: 8.0, fat: 13.0, carbs: 44.0, tags: ['中餐'] },
+  { id: 'braised-chicken', name: '黄焖鸡', category: 'dish', calories: 260, unit: '份', amount: 250, protein: 22.0, fat: 15.0, carbs: 8.0, tags: ['中餐'] },
+  { id: 'cold-noodle', name: '凉皮', category: 'dish', calories: 200, unit: '碗', amount: 300, protein: 4.0, fat: 5.0, carbs: 35.0, tags: ['中餐', '凉菜'] },
+  { id: 'beef-noodle-soup', name: '牛肉面', category: 'dish', calories: 350, unit: '碗', amount: 400, protein: 15.0, fat: 8.0, carbs: 52.0, tags: ['中餐', '面食'] },
+  { id: 'dan-dan-noodle', name: '担担面', category: 'dish', calories: 320, unit: '碗', amount: 300, protein: 10.0, fat: 12.0, carbs: 42.0, tags: ['中餐'] },
+  { id: 'zhajiang-noodle', name: '炸酱面', category: 'dish', calories: 380, unit: '碗', amount: 350, protein: 12.0, fat: 16.0, carbs: 46.0, tags: ['中餐'] },
+  { id: 'biangbiang-noodle', name: '油泼面', category: 'dish', calories: 400, unit: '碗', amount: 300, protein: 10.0, fat: 18.0, carbs: 50.0, tags: ['中餐'] },
+  { id: 'lanzhou-noodle', name: '兰州拉面', category: 'dish', calories: 340, unit: '碗', amount: 400, protein: 14.0, fat: 6.0, carbs: 56.0, tags: ['中餐'] },
+  { id: 'malatang', name: '麻辣烫', category: 'dish', calories: 250, unit: '碗', amount: 400, protein: 12.0, fat: 14.0, carbs: 20.0, tags: ['中餐'] },
+  { id: 'bbq-lamb-skewer', name: '烤羊肉串(5串)', category: 'dish', calories: 350, unit: '份', amount: 150, protein: 25.0, fat: 26.0, carbs: 3.0, tags: ['中餐', '烧烤'] },
+  { id: 'hainanese-chicken', name: '白切鸡', category: 'dish', calories: 190, unit: '份', amount: 200, protein: 28.0, fat: 8.0, carbs: 0, tags: ['中餐', '高蛋白'] },
+
+  // ==================== 凉菜沙拉 ====================
+  { id: 'cucumber-salad', name: '凉拌黄瓜', category: 'cold', calories: 45, unit: '份', amount: 150, protein: 1.0, fat: 2.5, carbs: 4.5, tags: ['凉菜', '低热量'] },
+  { id: 'wood-ear-salad', name: '凉拌木耳', category: 'cold', calories: 55, unit: '份', amount: 150, protein: 2.0, fat: 3.0, carbs: 5.0, tags: ['凉菜'] },
+  { id: 'tofu-salad', name: '凉拌豆腐', category: 'cold', calories: 85, unit: '份', amount: 200, protein: 8.0, fat: 4.0, carbs: 4.0, tags: ['凉菜', '素食'] },
+  { id: 'seaweed-salad', name: '凉拌海带丝', category: 'cold', calories: 35, unit: '份', amount: 150, protein: 1.5, fat: 1.5, carbs: 4.0, tags: ['凉菜', '低热量'] },
+  { id: 'chicken-salad', name: '鸡胸沙拉', category: 'cold', calories: 220, unit: '份', amount: 300, protein: 25.0, fat: 8.0, carbs: 12.0, tags: ['沙拉', '减脂', '高蛋白'] },
+  { id: 'caesar-salad', name: '凯撒沙拉', category: 'cold', calories: 280, unit: '份', amount: 250, protein: 12.0, fat: 20.0, carbs: 12.0, tags: ['沙拉'] },
+  { id: 'fruit-salad', name: '水果沙拉', category: 'cold', calories: 120, unit: '份', amount: 250, protein: 1.0, fat: 3.0, carbs: 22.0, tags: ['沙拉'] },
+  { id: 'smacked-cucumber', name: '拍黄瓜', category: 'cold', calories: 50, unit: '份', amount: 150, protein: 1.5, fat: 3.0, carbs: 4.0, tags: ['凉菜', '低热量'] },
+
+  // ==================== 快餐外卖 ====================
+  { id: 'hamburger', name: '汉堡', category: 'fastfood', calories: 450, unit: '个', amount: 200, protein: 22.0, fat: 22.0, carbs: 40.0, tags: ['快餐', '高热量'] },
+  { id: 'cheeseburger', name: '芝士汉堡', category: 'fastfood', calories: 520, unit: '个', amount: 220, protein: 25.0, fat: 28.0, carbs: 40.0, tags: ['快餐', '高热量'] },
+  { id: 'fries', name: '薯条(中)', category: 'fastfood', calories: 312, unit: '份', amount: 100, protein: 3.4, fat: 15.0, carbs: 41.0, tags: ['快餐'] },
+  { id: 'pizza-slice', name: '披萨(1片)', category: 'fastfood', calories: 285, unit: '片', amount: 100, protein: 12.0, fat: 11.0, carbs: 35.0, tags: ['快餐'] },
+  { id: 'fried-chicken', name: '炸鸡腿', category: 'fastfood', calories: 290, unit: '个', amount: 120, protein: 20.0, fat: 18.0, carbs: 10.0, tags: ['快餐', '高热量'] },
+  { id: 'chicken-nuggets', name: '鸡块(6块)', category: 'fastfood', calories: 280, unit: '份', amount: 100, protein: 16.0, fat: 18.0, carbs: 14.0, tags: ['快餐'] },
+  { id: 'onion-rings', name: '洋葱圈', category: 'fastfood', calories: 230, unit: '份', amount: 80, protein: 3.0, fat: 12.0, carbs: 28.0, tags: ['快餐'] },
+  { id: 'hot-dog', name: '热狗', category: 'fastfood', calories: 290, unit: '个', amount: 130, protein: 10.0, fat: 17.0, carbs: 25.0, tags: ['快餐'] },
+  { id: 'kebab', name: '烤肉饭', category: 'fastfood', calories: 520, unit: '份', amount: 350, protein: 20.0, fat: 18.0, carbs: 68.0, tags: ['快餐'] },
+  { id: 'curry-rice', name: '咖喱鸡肉饭', category: 'fastfood', calories: 480, unit: '份', amount: 350, protein: 18.0, fat: 15.0, carbs: 66.0, tags: ['快餐'] },
+  { id: 'bibimbap', name: '石锅拌饭', category: 'fastfood', calories: 450, unit: '碗', amount: 350, protein: 15.0, fat: 12.0, carbs: 70.0, tags: ['快餐', '韩式'] },
+
+  // ==================== 调料酱料 ====================
+  { id: 'olive-oil', name: '橄榄油', category: 'seasoning', calories: 120, unit: '勺', amount: 10, protein: 0, fat: 10.0, carbs: 0, tags: ['调料', '健康脂肪'] },
+  { id: 'soy-sauce', name: '生抽', category: 'seasoning', calories: 10, unit: '勺', amount: 10, protein: 1.5, fat: 0, carbs: 1.0, tags: ['调料'] },
+  { id: 'vinegar', name: '陈醋', category: 'seasoning', calories: 5, unit: '勺', amount: 10, protein: 0.1, fat: 0, carbs: 0.8, tags: ['调料'] },
+  { id: 'oyster-sauce', name: '蚝油', category: 'seasoning', calories: 25, unit: '勺', amount: 10, protein: 0.5, fat: 0, carbs: 5.5, tags: ['调料'] },
+  { id: 'ketchup', name: '番茄酱', category: 'seasoning', calories: 15, unit: '包', amount: 15, protein: 0.2, fat: 0, carbs: 3.5, tags: ['调料'] },
+  { id: 'mayonnaise', name: '蛋黄酱', category: 'seasoning', calories: 100, unit: '勺', amount: 15, protein: 0.2, fat: 10.0, carbs: 0.5, tags: ['调料', '高热量'] },
+  { id: 'salad-dressing', name: '沙拉酱', category: 'seasoning', calories: 90, unit: '勺', amount: 15, protein: 0.2, fat: 9.0, carbs: 1.0, tags: ['调料'] },
+  { id: 'sesame-paste', name: '芝麻酱', category: 'seasoning', calories: 100, unit: '勺', amount: 15, protein: 3.0, fat: 8.0, carbs: 3.0, tags: ['调料'] },
+  { id: 'chili-oil', name: '辣椒油', category: 'seasoning', calories: 120, unit: '勺', amount: 10, protein: 0, fat: 10.0, carbs: 1.0, tags: ['调料', '高热量'] },
+  { id: 'peanut-butter', name: '花生酱', category: 'seasoning', calories: 188, unit: '勺', amount: 30, protein: 7.5, fat: 16.0, carbs: 6.0, tags: ['调料', '增肌'] },
+  { id: 'sugar', name: '白糖', category: 'seasoning', calories: 40, unit: '勺', amount: 10, protein: 0, fat: 0, carbs: 10.0, tags: ['调料'] },
+  { id: 'honey', name: '蜂蜜', category: 'seasoning', calories: 64, unit: '勺', amount: 20, protein: 0.1, fat: 0, carbs: 16.5, tags: ['调料'] },
+  { id: 'salt', name: '食盐', category: 'seasoning', calories: 0, unit: '勺', amount: 5, protein: 0, fat: 0, carbs: 0, tags: ['调料'] },
+];
+
+export function searchFood(query: string): FoodItem[] {
+  const q = query.toLowerCase();
+  return foodDatabase.filter(f =>
+    f.name.toLowerCase().includes(q) ||
+    f.tags?.some(t => t.toLowerCase().includes(q)) ||
+    f.category.toLowerCase().includes(q)
+  );
+}
+
+export function getFoodsByCategory(category: string): FoodItem[] {
+  return foodDatabase.filter(f => f.category === category);
+}
